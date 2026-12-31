@@ -25,7 +25,7 @@ In Liquid Budget, open **Developer API → API Tokens** and create a **read-only
 
 - The key is sent only to `www.liquidbudget.com`. A Content-Security-Policy in `index.html` blocks connections to anywhere else, and the page loads no outside scripts, fonts or analytics.
 - The key lasts until the tab closes. With **Remember the key in this browser** ticked, it stays in the browser's local storage until **Forget key** is pressed.
-- Budget data is held in memory only. Page choices, including FIRE assumptions such as age, stay in local storage, and **Forget key** doesn't remove them.
+- Budget data is held in memory only. Page choices, including FIRE assumptions such as age, stay in local storage, and **Forget key** doesn't remove them. So does the light or dark choice, when it differs from the device's setting.
 - Read-write keys (`lbrw_`) are refused.
 - Every site under the same `<username>.github.io` address shares browser storage, so other pages published from the same account could read a remembered key.
 
@@ -49,6 +49,7 @@ Monte Carlo uses yearly returns from 1928 to 2025 that are part of this site, so
 | `js/app.js` | Key screen, tabs, budget picker, loading |
 | `js/api.js` | Developer API requests |
 | `js/store.js` | What's kept in the browser |
+| `js/theme.js` | The light and dark switch |
 | `js/pacing.js`, `js/fire.js`, `js/monte.js` | The three pages. Monte Carlo shares the FIRE page's data, assumptions and charts |
 | `js/lib/` | The math and market history, copied unchanged from the extension |
 | `css/app.css` | Colors, layout, light and dark mode |
