@@ -17,6 +17,8 @@ Not made, endorsed or supported by Liquid Budget. Not financial advice.
 3. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
 4. After a minute or so the site is at `https://<your-username>.github.io/<repository>/`.
 
+When you change a file in `css` or `js`, also raise the number in every `?v=` in `index.html` (find and replace `?v=3` with `?v=4`, and so on). Browsers keep old copies for 10 minutes, and without this a new page can run with old styles or scripts.
+
 ## Get a key
 
 In Liquid Budget, open **Developer API → API Tokens** and create a **read-only** token (it starts with `lbro_`). Only one read-only token can be active at a time, so if the extension already uses one, use that same token here. Making a new one stops the old one working.
