@@ -24,36 +24,35 @@
   --chart-6: 47 92% 37%;
   --radius: .75rem;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: 222 24% 9%;
-    --foreground: 38 22% 91%;
-    --card: 222 20% 13%;
-    --muted: 222 16% 20%;
-    --muted-foreground: 220 13% 68%;
-    --secondary: 222 16% 19%;
-    --accent: 222 16% 25%;
-    --border: 222 14% 25%;
-    --input: 222 13% 36%;
-    --input-background: 222 24% 10%;
-    --ring: 22 92% 60%;
-    --primary: 22 92% 60%;
-    --primary-foreground: 222 35% 9%;
-    --inflow: 203 80% 64%;
-    --warning: 38 88% 58%;
-    --destructive: 0 82% 69%;
-    --chart-1: 22 90% 60%;
-    --chart-2: 203 75% 62%;
-    --chart-3: 172 48% 52%;
-    --chart-4: 222 30% 66%;
-    --chart-5: 285 42% 70%;
-    --chart-6: 52 80% 62%;
-  }
+:root[data-theme="dark"] {
+  --background: 222 24% 9%;
+  --foreground: 38 22% 91%;
+  --card: 222 20% 13%;
+  --muted: 222 16% 20%;
+  --muted-foreground: 220 13% 68%;
+  --secondary: 222 16% 19%;
+  --accent: 222 16% 25%;
+  --border: 222 14% 25%;
+  --input: 222 13% 36%;
+  --input-background: 222 24% 10%;
+  --ring: 22 92% 60%;
+  --primary: 22 92% 60%;
+  --primary-foreground: 222 35% 9%;
+  --inflow: 203 80% 64%;
+  --warning: 38 88% 58%;
+  --destructive: 0 82% 69%;
+  --chart-1: 22 90% 60%;
+  --chart-2: 203 75% 62%;
+  --chart-3: 172 48% 52%;
+  --chart-4: 222 30% 66%;
+  --chart-5: 285 42% 70%;
+  --chart-6: 52 80% 62%;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { color-scheme: light dark; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-theme="dark"] { color-scheme: dark; }
 body {
   margin: 0;
   background: hsl(var(--background));
@@ -74,8 +73,14 @@ a { color: inherit; text-underline-offset: 3px; }
 .btn.primary { border-color: hsl(var(--primary)); background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
 .btn.primary:hover { filter: brightness(1.08); }
 
+/* Shows the mode it switches to */
+.theme-switch { flex: none; display: grid; place-items: center; width: 2.25rem; padding: 0; }
+.theme-switch svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:root:not([data-theme="dark"]) .theme-switch .sun, :root[data-theme="dark"] .theme-switch .moon { display: none; }
+.connect .theme-switch { position: absolute; top: 1rem; right: 1rem; }
+
 /* Connect */
-.connect { min-height: 100dvh; display: grid; align-content: center; padding: 2rem 1.25rem; }
+.connect { min-height: 100dvh; display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); padding: 2rem 1.25rem; }
 .connect-box { width: 100%; max-width: 34rem; margin: 0 auto; }
 .connect h1 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.25rem); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
 .connect .lede { margin: .75rem 0 2rem; font-size: 1.0625rem; color: hsl(var(--muted-foreground)); text-wrap: pretty; }
