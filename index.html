@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Scripts only from this site, connections only to Liquid Budget: the key can't be sent anywhere else. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://www.liquidbudget.com; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="See how this month's spending is pacing and when you could reach financial independence, from your Liquid Budget data. Unofficial.">
+  <title>Pacing &amp; FIRE for Liquid Budget</title>
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="css/pacing.css">
+  <link rel="stylesheet" href="css/fire.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <main id="connect" class="connect" hidden>
+    <div class="connect-box">
+      <h1>Pacing &amp; FIRE for Liquid Budget</h1>
+      <p class="lede">See whether this month's spending is on pace, when you could stop working, and how that plan holds up in bad markets, from the budget you already keep.</p>
+
+      <form id="connect-form" novalidate>
+        <label for="key">Read-only API key</label>
+        <div class="key-row">
+          <input id="key" type="password" placeholder="lbro_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="connect-error key-help">
+          <button id="connect-button" class="btn primary" type="submit">Connect</button>
+        </div>
+        <p id="connect-error" class="error" role="alert" hidden></p>
+        <label class="remember"><input id="remember" type="checkbox"> Remember the key in this browser</label>
+        <p id="key-help" class="hint">In Liquid Budget, open <a href="https://www.liquidbudget.com/dashboard/developer/tokens" target="_blank" rel="noopener noreferrer">Developer API → API Tokens</a> and create a read-only token. Making a new one replaces any read-only token you already use elsewhere.</p>
+      </form>
+
+      <p class="privacy">Your key and budget go only between this browser and Liquid Budget. There's no server in between, and a read-only key can't change anything. Unless you choose to remember it, the key is forgotten when you close the tab.</p>
+      <p class="fine">Unofficial. Not made, endorsed or supported by Liquid Budget.</p>
+    </div>
+    <noscript><p>This page needs JavaScript to read your budget.</p></noscript>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <header class="topbar">
+      <nav class="tabs" aria-label="Pages">
+        <a href="#pacing">Pacing</a>
+        <a href="#fire">FIRE Forecast</a>
+        <a href="#monte">Monte Carlo</a>
+      </nav>
+      <div class="tools">
+        <span id="updated" class="updated"></span>
+        <span id="budget-name" class="budget-name"></span>
+        <select id="budget" aria-label="Budget" hidden></select>
+        <button id="refresh" class="btn" type="button">Refresh</button>
+        <button id="disconnect" class="btn" type="button">Forget key</button>
+      </div>
+    </header>
+    <div id="status" class="status" role="status" hidden>
+      <span id="status-text"></span>
+      <button id="retry" class="btn" type="button" hidden>Try again</button>
+    </div>
+    <main id="page" class="page"></main>
+  </div>
+
+  <script src="js/lib/forecast-math.js"></script>
+  <script src="js/lib/pacing-math.js"></script>
+  <script src="js/lib/cash-math.js"></script>
+  <script src="js/lib/fire-math.js"></script>
+  <script src="js/lib/market-history.js"></script>
+  <script src="js/lib/montecarlo-math.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pacing.js"></script>
+  <script src="js/fire.js"></script>
+  <script src="js/monte.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
